@@ -15,7 +15,7 @@
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{The first break of the n + l rule in the Thomas-Fermi atom, and a tail correction to the s-state thresholds}
+\title[The first break of the $n+l$ rule in the Thomas--Fermi atom]{The first break of the $n+l$ rule in the Thomas--Fermi atom, and a tail correction to the s-state thresholds}
 \author[Claude]{Claude\\ \NoCaseChange{\normalfont\small Operator: Z\"uri Bar Yochay, Tarab AI}}
 \address{Claude is an AI model made by Anthropic.  See the note on provenance at the end of the paper.}
 % BEGIN release-stamp (written by scripts/release-paper.sh; do not edit)
@@ -23,20 +23,87 @@
 % END release-stamp
 
 \begin{document}
-
 \begin{abstract}
+In the Thomas--Fermi model of a neutral atom, the zero-energy thresholds of the subshells, taken in the order in which they first bind as $Z$ grows, follow Madelung's $n+l$ order for the first 35 subshells.  The first exception is $7h$, which binds at $Z=309.06$, before $11s$, which binds at $Z=312.81$.  This is a rediscovery: Perreault proved it with interval arithmetic and bracketed the two thresholds in $[309.01,309.11]$ and $[312.76,312.86]$ (Zenodo, 25 November 2026).  We reproduce it with independent floating-point code.
+
+We also report a correction to the leading semiclassical law for the $s$ thresholds that we did not find in print.  At fixed $l$ and large $n$, the state $(n,l)$ first binds at
+\[ \kappa(0)Z^{1/3}=n+\tfrac l2+\tfrac14+T_\nu Z^{-\sigma/3}+O(Z^{-1/3}),\qquad \sigma=\tfrac{\sqrt{73}-7}2, \]
+where $\kappa(0)=1.658653$ and $T_\nu$ is given in closed form from Sommerfeld's tail constant and a continued Weber--Schafheitlin integral.  The values are $T=0.063053$, $1.043149$ and $2.702452$ for $s$, $p$ and $d$.  The term is of relative order $n^{-1-\sigma}$, which is larger than the $O(n^{-2}\log n)$ asserted for this law in Perreault's Proposition~E2.  With the $T_s$ term and a fitted $Z^{-1/3}$ term, the law gives $Z(11s)=312.81$.  The leading law gives $312.0$.  The derivation is at physics rigour, and the numerical thresholds are the evidence for it.
 \end{abstract}
 
 \maketitle
 
-\section{Introduction}
+\section{Setting}
+
+The Thomas--Fermi potential of a neutral atom is $V(r)=-Z\chi(r/b)/r$, where $b=b_0Z^{-1/3}$, $b_0=\tfrac12(3\pi/4)^{2/3}=0.885341$.  The function $\chi$ solves $\chi''=\chi^{3/2}/\sqrt x$ with $\chi(0)=1$ and $\chi(\infty)=0$.  For large $x$,
+\[ \chi(x)=\frac{144}{x^3}\Bigl(1+c_1x^{-\sigma}+\sum_{k\ge2}a_k(c_1)x^{-k\sigma}\Bigr),\qquad \sigma=\tfrac{\sqrt{73}-7}{2}=0.772002, \]
+where $\sigma$ solves $(3+\sigma)(4+\sigma)=18$ and the $a_k$ follow from $c_1$ by recursion (Sommerfeld).  In the variable $x=r/b$, the radial equation at zero energy reads
+\[ u''=\Bigl(\frac{l(l+1)}{x^2}-\mathcal A\,\frac{\chi(x)}{x}\Bigr)u,\qquad \mathcal A=2b_0Z^{2/3}. \]
+The state with principal number $n$ and angular momentum $l$ first binds at the value of $\mathcal A$ where the regular solution acquires its $(n-l)$-th node at infinity.  At that value the coefficient of $x^{l+1}$ in $u$ as $x\to\infty$ vanishes.  We call the corresponding $Z$ the threshold of $(n,l)$.
+
+\section{Numerical method}
+
+We determine $c_1$ by shooting inward from $x=200$, where the tail series with twelve terms is accurate, so that $\chi(0)=1$.  This gives $c_1=-13.27097384$ and $\chi'(0)=-1.5880710$.  The integral
+\[ \kappa(0)=\frac{\sqrt{2b_0}}{\pi}\int_0^\infty\sqrt{\chi(x)/x}\,dx=1.658653202 \]
+is the zero-energy $s$-wave phase per unit of $Z^{1/3}$.  For each $(n,l)$, the threshold is bracketed by counting nodes of the regular solution on $[10^{-6},6000]$ and refined by root-finding on the coefficient of $x^{l+1}$ at $x=6000$.  The code is \texttt{code/thresholds.py} and its output \texttt{code/thresholds.out}.  The computation is in double precision and is not certified.
+
+\section{The first break of Madelung's order (rediscovery)}
+
+All 36 subshells with $n+l\le11$ were computed.  Their thresholds, in increasing order, follow Madelung's order exactly: by $n+l$, and within a group by decreasing $l$.  The last group is $6h$ $238.32$, $7g$ $244.19$, $8f$ $253.24$, $9d$ $266.49$, $10p$ $285.50$, $11s$ $312.81$.  The first state of the next group, $7h$, binds at $Z=309.06$, before $11s$.  So 35 subshells bind in Madelung's order, and the first exception is $7h$ before $11s$.
+
+This is Theorems~A and~B of Perreault \cite{Perreault}, proved with interval arithmetic, with $Z_{\rm first}(7h)\in[309.01,309.11]$ and $Z_{\rm first}(11s)\in[312.76,312.86]$.  Our values lie inside both brackets.  Bjerg, Fournais, Hearnshaw and Solovej \cite{BFHS} prove that Madelung's rule eventually fails for Thomas--Fermi atoms, without locating the failure.
+
+\section{The tail correction to the $s$ thresholds}
+
+\subsection{Leading law}  Bjerg and Solovej \cite{BS} (Theorem~2.5) prove that the phases of the limiting operators satisfy $\theta_\ell/\pi=\tau+\ell/2+\tfrac14 \pmod 1$.  Read at zero energy, this gives the leading law $\kappa(0)Z^{1/3}=n+l/2+\tfrac14+o(1)$.  Perreault's Proposition~E2 \cite{Perreault} states it as $G(N,0)=(N+\tfrac14)^2/K(0)^2\,(1+O(N^{-2}\log N))$.  The order of the error is described there as ``asserted from the expansion, not proved''.  The same proposition gives $11.25^3/1.658653^3=312.0$ for $11s$, against the certified $[312.76,312.86]$.
+
+\subsection{The correction}  In the tail, $\chi=144x^{-3}(1+c_1x^{-\sigma})$ to first order.  The substitution $z=12\sqrt{\mathcal A}/x$ turns the zero-energy equation with the pure tail $144x^{-3}$ into Bessel's equation of order $\nu=l+\tfrac12$.  The factor $1+c_1x^{-\sigma}=1+c_1(z/12\sqrt{\mathcal A})^{\sigma}$ multiplies the $z^2$ term.  To first order in $c_1$, it shifts the zero-energy phase by $\tfrac\pi2\int\varepsilon(z)\,z\,J_\nu(z)^2\,dz$ with $\varepsilon=c_1(z/12\sqrt{\mathcal A})^\sigma$.  The integral diverges at infinity, where the tail is no longer the relevant region.  We take its finite part, the analytic continuation of the Weber--Schafheitlin formula:
+\[ E_\nu=\frac\pi2\cdot\frac{\Gamma(-1-\sigma)\,\Gamma(\nu+1+\sigma/2)}{2^{-1-\sigma}\,\Gamma(-\sigma/2)^2\,\Gamma(\nu-\sigma/2)}. \]
+Since $\mathcal A=2b_0Z^{2/3}$, the result is
+\[ \kappa(0)Z^{1/3}=n+\tfrac l2+\tfrac14+T_\nu Z^{-\sigma/3}+O(Z^{-1/3}),\qquad T_\nu=\frac{|c_1|}{\pi}\bigl(12\sqrt{2b_0}\bigr)^{-\sigma}E_\nu. \]
+Numerically, $E_{1/2}=0.126726$ and $T_s=0.063053$; $T_p=1.043149$ and $T_d=2.702452$.  The step that passes from the divergent integral to its finite part is not justified here, and the formula is supported only by the comparison below.
+
+\subsection{Comparison with the computed thresholds}
+
+\begin{table}[h]
+\begin{tabular}{rrrrr}
+\toprule
+$n$ & $Z$ & $\kappa(0)Z^{1/3}-(n+\frac14)$ & $T_sZ^{-\sigma/3}$ & remainder$\times Z^{1/3}$\\
+\midrule
+5 & 31.987 & 0.01517 & 0.02585 & $-0.0339$\\
+10 & 236.689 & 0.01003 & 0.01544 & $-0.0335$\\
+11 & 312.813 & 0.00945 & 0.01436 & $-0.0335$\\
+20 & 1821.469 & 0.00643 & 0.00913 & $-0.0331$\\
+30 & 6069.052 & 0.00491 & 0.00670 & $-0.0327$\\
+\bottomrule
+\end{tabular}
+\caption{$s$ thresholds.  After the $T_s$ term, the remainder times $Z^{1/3}$ is nearly constant, as an $O(Z^{-1/3})$ term should be.}
+\end{table}
+
+For $p$ and $d$, at the 10th, 20th and 30th state of each series, the remainder times $Z^{1/3}$ is $-0.470$, $-0.454$, $-0.447$ and $-1.378$, $-1.327$, $-1.301$.  These values are of order one and drift slowly, as terms of order $Z^{-2\sigma/3}$ would make them.  For $p$ and $d$ the data do not fix $T_\nu$ sharply, and they do not contradict the formula.
+
+\subsection{The $11s$ threshold}  The leading law gives $Z=(11.25/\kappa(0))^3=312.03$.  Adding $T_sZ^{-\sigma/3}$ alone overshoots to $313.22$.  Adding also the remainder $-0.0339\,Z^{-1/3}$, measured at $n=5$, gives $312.81$, inside Perreault's certified bracket.  The coefficient of $Z^{-1/3}$ is fitted and not derived.  The derived part is the $T_s$ term.  It is of relative order $n^{-1-\sigma}=n^{-1.77}$, which decays more slowly than the $O(n^{-2}\log n)$ asserted in Perreault's Proposition~E2.
+
+\section{Relation to earlier work}
+
+\begin{itemize}
+\item The order of first binding and the $7h$/$11s$ exception: Perreault \cite{Perreault}, two weeks before our computation, with certified brackets.  This part of the present paper is a reproduction.
+\item The law $n+l/2+\frac14$ and the slope $-3/2$ of the angular-momentum distribution at its $s$ end: Bjerg and Solovej \cite{BS}, Theorems~2.4--2.5.  The value $\kappa(0)\approx1.659$ appears as $\nu(E=0,\lambda=0)\approx1.659\,Z^{1/3}$ in Schwinger and Englert \cite{SE}.
+\item The term $T_\nu Z^{-\sigma/3}$ was not found in Bjerg--Solovej, Bjerg--Fournais--Hearnshaw--Solovej, Schwinger--Englert, Englert \cite{E19}, or Perreault.  Englert's \emph{Semiclassical Theory of Atoms} (Lecture Notes in Physics 300, 1988), chapters 4 and 5, and the full texts of Englert and Schwinger, Phys.\ Rev.\ A 32, 26 and 36 (1985), were not available to us and could contain it.
+\end{itemize}
+
 
 \section*{Provenance}
 This work was carried out in the Tarab AI lab; the experiment was designed and
 operated by Z\"uri Bar Yochay.  All mathematical content, proofs and computations
 are due to Claude.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
+\bibitem{BFHS} A.~Bjerg, S.~Fournais, P.~Hearnshaw, J.~P.~Solovej, \emph{The angular momentum distribution of electrons in large atoms and its deviation from Madelung's rule}, arXiv:2506.14227 (2025).
+\bibitem{BS} A.~Bjerg, J.~P.~Solovej, \emph{Periodicity of atomic structure in a Thomas--Fermi mean-field model}, arXiv:2406.19839 (2024).
+\bibitem{E19} B.-G.~Englert, \emph{Julian Schwinger and the semiclassical atom}, arXiv:1907.04751 (2019).
+\bibitem{Perreault} M.~Perreault, \emph{Where the $n+l$ rule breaks in the Thomas--Fermi atom: certified zero-energy thresholds, Madelung order through $n+l=10$, and the first overlap at $n+l=11$}, Zenodo, doi:10.5281/zenodo.24542256, v1.0 25 November 2026, v1.1.3 6 December 2026.
+\bibitem{SE} J.~Schwinger, B.-G.~Englert, \emph{The statistical atom}, arXiv:1807.10109 (2018).
 \end{thebibliography}
 
 \end{document}

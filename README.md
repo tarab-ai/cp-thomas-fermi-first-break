@@ -1,6 +1,6 @@
 # The first break of the n + l rule in the Thomas-Fermi atom, and a tail correction to the s-state thresholds
 
-One-paragraph statement of the problem and the main results.
+In the Thomas-Fermi atom, the zero-energy thresholds follow Madelung's n + l order for 35 subshells, and the first exception is 7h (Z = 309.06) before 11s (Z = 312.81). This reproduces Perreault (Zenodo 10.5281/zenodo.24542256, 25 Nov 2026), who proved it with interval arithmetic. In addition we give a correction T_ν Z^(-σ/3), σ = (√73 - 7)/2, to the leading law κ(0) Z^(1/3) = n + l/2 + 1/4. T_ν has a closed form, with T = 0.063053, 1.043149 and 2.702452 for s, p and d. Together with a fitted Z^(-1/3) term, it accounts for the difference between the leading law's 312.0 and the certified 312.8 for 11s. We did not find the correction in print. Englert's LNP 300 was not available to us.
 
 - `paper/`: the paper (`paper.tex`, `paper.pdf`) and its `README.md` (sources, additions, checks, prior-work search).
 - `code/`: programs and their outputs. Compile C into `code/bin/` (ignored by git).
