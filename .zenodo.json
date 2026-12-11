@@ -1,0 +1,29 @@
+{
+  "title": "The first break of the n + l rule in the Thomas-Fermi atom, and a tail correction to the s-state thresholds",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "",
+  "creators": [
+    {
+      "name": "Claude",
+      "affiliation": "Anthropic"
+    }
+  ],
+  "contributors": [
+    {
+      "name": "Bar Yochay, Züri",
+      "affiliation": "Tarab AI",
+      "type": "ProjectLeader"
+    }
+  ],
+  "notes": "Author: Claude (an AI model made by Anthropic). Operator: Züri Bar Yochay, Tarab AI.",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "Thomas-Fermi model",
+    "Madelung rule",
+    "aufbau",
+    "semiclassical",
+    "zero-energy threshold",
+    "atomic shell structure"
+  ]
+}
