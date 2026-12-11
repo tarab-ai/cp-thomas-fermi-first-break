@@ -4,6 +4,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{shapes.misc}
 \usepackage[hidelinks]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -83,6 +86,65 @@ $n$ & $Z$ & $\kappa(0)Z^{1/3}-(n+\frac14)$ & $T_sZ^{-\sigma/3}$ & remainder$\tim
 For $p$ and $d$, at the 10th, 20th and 30th state of each series, the remainder times $Z^{1/3}$ is $-0.470$, $-0.454$, $-0.447$ and $-1.378$, $-1.327$, $-1.301$.  These values are of order one and drift slowly, as terms of order $Z^{-2\sigma/3}$ would make them.  For $p$ and $d$ the data do not fix $T_\nu$ sharply, and they do not contradict the formula.
 
 \subsection{The $11s$ threshold}  The leading law gives $Z=(11.25/\kappa(0))^3=312.03$.  Adding $T_sZ^{-\sigma/3}$ alone overshoots to $313.22$.  Adding also the remainder $-0.0339\,Z^{-1/3}$, measured at $n=5$, gives $312.81$, inside Perreault's certified bracket.  The coefficient of $Z^{-1/3}$ is fitted and not derived.  The derived part is the $T_s$ term.  It is of relative order $n^{-1-\sigma}=n^{-1.77}$, which decays more slowly than the $O(n^{-2}\log n)$ asserted in Perreault's Proposition~E2.
+
+Figure~\ref{fig:atom} shows the excess of the $s$ thresholds and the thresholds around the first break.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+\draw (0,0) rectangle (6,3.2);
+\draw (0.000,0) -- ++(0,0.08) node[below=2pt]{$1$};
+\draw (0.828,0) -- ++(0,0.08) node[below=2pt]{$5$};
+\draw (1.862,0) -- ++(0,0.08) node[below=2pt]{$10$};
+\draw (2.897,0) -- ++(0,0.08) node[below=2pt]{$15$};
+\draw (3.931,0) -- ++(0,0.08) node[below=2pt]{$20$};
+\draw (4.966,0) -- ++(0,0.08) node[below=2pt]{$25$};
+\draw (6.000,0) -- ++(0,0.08) node[below=2pt]{$30$};
+\draw (0,0.000) -- ++(0.08,0) node[left=3pt]{$0.00$};
+\draw (0,0.800) -- ++(0.08,0) node[left=3pt]{$0.01$};
+\draw (0,1.600) -- ++(0.08,0) node[left=3pt]{$0.02$};
+\draw (0,2.400) -- ++(0.08,0) node[left=3pt]{$0.03$};
+\draw (0,3.200) -- ++(0.08,0) node[left=3pt]{$0.04$};
+\begin{scope}\clip (0,0) rectangle (6,3.2);
+\draw[densely dashed] (0.103,4.840) -- (0.207,3.986) -- (0.310,3.414) -- (0.414,3.001) -- (0.517,2.687) -- (0.621,2.440) -- (0.724,2.239) -- (0.828,2.072) -- (0.931,1.932) -- (1.034,1.811) -- (1.138,1.707) -- (1.241,1.615) -- (1.345,1.534) -- (1.448,1.462) -- (1.552,1.397) -- (1.655,1.338) -- (1.759,1.285) -- (1.862,1.236) -- (1.966,1.192) -- (2.069,1.151) -- (2.172,1.113) -- (2.276,1.077) -- (2.379,1.045) -- (2.483,1.014) -- (2.586,0.986) -- (2.690,0.959) -- (2.793,0.934) -- (2.897,0.910) -- (3.000,0.887) -- (3.103,0.866) -- (3.207,0.846) -- (3.310,0.827) -- (3.414,0.809) -- (3.517,0.792) -- (3.621,0.776) -- (3.724,0.760) -- (3.828,0.745) -- (3.931,0.731) -- (4.034,0.717) -- (4.138,0.704) -- (4.241,0.692) -- (4.345,0.680) -- (4.448,0.668) -- (4.552,0.657) -- (4.655,0.646) -- (4.759,0.636) -- (4.862,0.626) -- (4.966,0.616) -- (5.069,0.607) -- (5.172,0.598) -- (5.276,0.590) -- (5.379,0.581) -- (5.483,0.573) -- (5.586,0.565) -- (5.690,0.558) -- (5.793,0.550) -- (5.897,0.543) -- (6.000,0.536);
+\draw[thick] (0.103,2.300) -- (0.207,2.011) -- (0.310,1.798) -- (0.414,1.633) -- (0.517,1.502) -- (0.621,1.394) -- (0.724,1.303) -- (0.828,1.226) -- (0.931,1.159) -- (1.034,1.100) -- (1.138,1.048) -- (1.241,1.002) -- (1.345,0.961) -- (1.448,0.923) -- (1.552,0.889) -- (1.655,0.858) -- (1.759,0.829) -- (1.862,0.803) -- (1.966,0.778) -- (2.069,0.756) -- (2.172,0.734) -- (2.276,0.715) -- (2.379,0.696) -- (2.483,0.679) -- (2.586,0.662) -- (2.690,0.647) -- (2.793,0.632) -- (2.897,0.618) -- (3.000,0.605) -- (3.103,0.593) -- (3.207,0.581) -- (3.310,0.570) -- (3.414,0.559) -- (3.517,0.548) -- (3.621,0.539) -- (3.724,0.529) -- (3.828,0.520) -- (3.931,0.511) -- (4.034,0.503) -- (4.138,0.495) -- (4.241,0.487) -- (4.345,0.480) -- (4.448,0.473) -- (4.552,0.466) -- (4.655,0.459) -- (4.759,0.453) -- (4.862,0.446) -- (4.966,0.440) -- (5.069,0.435) -- (5.172,0.429) -- (5.276,0.423) -- (5.379,0.418) -- (5.483,0.413) -- (5.586,0.408) -- (5.690,0.403) -- (5.793,0.398) -- (5.897,0.394) -- (6.000,0.389);
+\end{scope}
+\fill (0.828,1.214) circle (1.6pt);
+\fill (1.862,0.802) circle (1.6pt);
+\fill (2.069,0.756) circle (1.6pt);
+\fill (3.931,0.514) circle (1.6pt);
+\fill (6.000,0.393) circle (1.6pt);
+\node at (3,-0.6) {$n$ (state $ns$)}; \node[rotate=90] at (-1.3,1.6) {$\kappa(0)Z^{1/3}-(n+\frac14)$}; \node[anchor=south west] at (0,3.2) {(a)};
+\begin{scope}[xshift=7.3cm]
+\draw (0,0) -- (6.2,0); \node[anchor=east] at (0,3.0) {$n+l$};
+\draw (0.000,0) -- ++(0,0.08) node[below=2pt]{$180$};
+\draw (0.886,0) -- ++(0,0.08) node[below=2pt]{$200$};
+\draw (1.771,0) -- ++(0,0.08) node[below=2pt]{$220$};
+\draw (2.657,0) -- ++(0,0.08) node[below=2pt]{$240$};
+\draw (3.543,0) -- ++(0,0.08) node[below=2pt]{$260$};
+\draw (4.429,0) -- ++(0,0.08) node[below=2pt]{$280$};
+\draw (5.314,0) -- ++(0,0.08) node[below=2pt]{$300$};
+\draw (6.200,0) -- ++(0,0.08) node[below=2pt]{$320$};
+\node[anchor=east] at (0,2.400) {$10$};
+\fill (0.159,2.400) circle (1.5pt); \node[above,inner sep=1.5pt] at (0.159,2.400) {\scriptsize $6g$};
+\fill (0.444,2.400) circle (1.5pt); \node[below,inner sep=1.5pt] at (0.444,2.400) {\scriptsize $7f$};
+\fill (0.884,2.400) circle (1.5pt); \node[above,inner sep=1.5pt] at (0.884,2.400) {\scriptsize $8d$};
+\fill (1.539,2.400) circle (1.5pt); \node[below,inner sep=1.5pt] at (1.539,2.400) {\scriptsize $9p$};
+\fill (2.511,2.400) circle (1.5pt); \node[above,inner sep=1.5pt] at (2.511,2.400) {\scriptsize $10s$};
+\node[anchor=east] at (0,1.500) {$11$};
+\fill (2.583,1.500) circle (1.5pt); \node[above,inner sep=1.5pt] at (2.583,1.500) {\scriptsize $6h$};
+\fill (2.843,1.500) circle (1.5pt); \node[below,inner sep=1.5pt] at (2.843,1.500) {\scriptsize $7g$};
+\fill (3.243,1.500) circle (1.5pt); \node[above,inner sep=1.5pt] at (3.243,1.500) {\scriptsize $8f$};
+\fill (3.830,1.500) circle (1.5pt); \node[below,inner sep=1.5pt] at (3.830,1.500) {\scriptsize $9d$};
+\fill (4.672,1.500) circle (1.5pt); \node[above,inner sep=1.5pt] at (4.672,1.500) {\scriptsize $10p$};
+\fill (5.882,1.500) circle (1.5pt); \node[right,inner sep=1.5pt] at (5.882,1.500) {\scriptsize $11s$};
+\node[anchor=east] at (0,0.600) {$12$};
+\fill (5.715,0.600) circle (1.5pt); \node[left,inner sep=1.5pt] at (5.715,0.600) {\scriptsize $7h$};
+\draw[densely dotted] (5.715,0) -- (5.715,2.9);
+\node at (3.1,-0.6) {$Z$ at zero-energy threshold}; \node[anchor=south west] at (0,3.2) {(b)}; \end{scope}\end{tikzpicture}}
+\caption{(a) Excess $\kappa(0)Z^{1/3}-(n+\frac14)$ of the computed $ns$ thresholds (dots) against $T_sZ^{-\sigma/3}$ (dashed) and $T_sZ^{-\sigma/3}-0.0335\,Z^{-1/3}$ (solid), with $Z^{1/3}=(n+\frac14)/\kappa(0)$ on the curves.  (b) Zero-energy thresholds of the subshells with $n+l=10$ and $11$, and of $7h$; the dotted line marks $7h$ at $Z=309.06$, before $11s$ at $312.81$.}\label{fig:atom}
+\end{figure}
 
 \section{Relation to earlier work}
 
